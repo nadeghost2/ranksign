@@ -1,0 +1,25 @@
+name: RankSign
+version: '${version}'
+main: de.neroxsmp.ranksign.RankSignPlugin
+api-version: '26.1'
+description: Signiert Items mit dem Rang des Spielers und faerbt den Tooltip in der Rangfarbe.
+commands:
+  sign:
+    description: Signiert das Item in deiner Hand.
+    usage: /sign [Nachricht]
+    permission: ranksign.use
+  unsign:
+    description: Entfernt die Signatur vom Item in deiner Hand.
+    usage: /unsign
+    permission: ranksign.use
+  ranksign:
+    description: Verwaltung von RankSign.
+    usage: /ranksign reload
+    permission: ranksign.admin
+permissions:
+  ranksign.use:
+    description: Items signieren und eigene Signaturen entfernen.
+    default: true
+  ranksign.admin:
+    description: Config neu laden und fremde Signaturen entfernen.
+    default: op

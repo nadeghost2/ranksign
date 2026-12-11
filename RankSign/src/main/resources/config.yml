@@ -1,0 +1,52 @@
+# Name des Resource-Pack-Namespace. Muss zum mitgelieferten Pack passen
+# (Ordner assets/<namespace>/ im Pack). Nur aendern, wenn du das Pack umbenennst.
+namespace: ranksign
+
+# Aufbau der Signatur-Zeilen in der Item-Beschreibung (MiniMessage).
+# Platzhalter: <rank> (Rang-Anzeige), <player> (Spielername), <message> (Text hinter /sign)
+sign-line: "<gray>Signed by <rank> <white><player>"
+message-line: "<gray><italic><message>"
+# Leere Zeile ueber der Signatur einfuegen
+blank-line-before: true
+max-message-length: 60
+
+# Raenge von oben nach unten. Der erste Treffer gewinnt.
+#   group:   Name der Gruppe im Rechte-Plugin (bei LuckPerms: /lp listgroups).
+#            Geprueft wird die Permission "group.<name>".
+#   display: Anzeige des Rangs in der Signatur (MiniMessage)
+#   style:   Name der Tooltip-Farbe aus dem Resource Pack (siehe README):
+#            dark_red, red, gold, yellow, dark_green, green, aqua, dark_aqua,
+#            dark_blue, blue, light_purple, dark_purple, white, gray, dark_gray, black
+ranks:
+  - group: owner
+    display: "<bold><light_purple>OWNER</light_purple></bold>"
+    style: light_purple
+  - group: admin
+    display: "<bold><red>ADMIN</red></bold>"
+    style: red
+  - group: moderator
+    display: "<bold><aqua>MOD</aqua></bold>"
+    style: aqua
+  - group: builder
+    display: "<bold><gold>BUILDER</gold></bold>"
+    style: gold
+  - group: vip
+    display: "<bold><green>VIP</green></bold>"
+    style: green
+
+# Wird genutzt, wenn keine der Gruppen oben passt.
+default:
+  display: "<gray>SPIELER"
+  style: gray
+
+messages:
+  only-players: "<red>Dieser Befehl geht nur als Spieler."
+  no-item: "<red>Du musst ein Item in der Hand halten."
+  already-signed: "<red>Dieses Item ist schon signiert."
+  not-signed: "<red>Dieses Item ist nicht signiert."
+  not-yours: "<red>Du darfst nur deine eigenen Signaturen entfernen."
+  signed: "<green>Item signiert als <rank> <white><player><green>."
+  unsigned: "<green>Signatur entfernt."
+  reloaded: "<green>RankSign: Config neu geladen (<count> Raenge)."
+  usage: "<gray>Benutzung: <white>/ranksign reload"
+  too-long: "<red>Die Nachricht ist zu lang (max. <max> Zeichen)."
